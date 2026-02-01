@@ -1,0 +1,21 @@
+# Actualizar primero: pip install --upgrade pip setuptools wheel
+setuptools>=68.0.0
+wheel>=0.41.0
+
+# Dependencias principales
+Flask>=3.0.0
+opencv-python>=4.8.0
+face-recognition>=1.3.0
+imutils>=0.5.4
+numpy>=1.26.0
+Pillow>=10.0.0
+
+# Audio para saludos
+gtts>=2.3.0
+pydub>=0.25.1
+
+# dlib - IMPORTANTE: Para Python 3.12, se recomienda usar dlib-binary
+# Opción 1 (RECOMENDADA): pip install dlib-binary (después de instalar las otras dependencias)
+# Opción 2: dlib>=19.24.0 (requiere CMake y Visual C++ Build Tools)
+# Si instalas dlib-binary, comenta o elimina la línea de dlib de abajo
+# dlib>=19.24.0

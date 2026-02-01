@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <h2>Bienvenido al Sistema de Reconocimiento Facial</h2>
+    <p style="font-size: 1.1em; line-height: 1.8; color: #666;">
+        Este sistema te permite capturar imágenes de personas, generar modelos de reconocimiento 
+        y reconocer caras en tiempo real. Sigue estos pasos:
+    </p>
+    
+    <div style="margin-top: 30px;">
+        <h3 style="color: #667eea; margin-bottom: 15px;">📸 Paso 1: Capturar Imágenes</h3>
+        <p style="margin-bottom: 20px; color: #666;">
+            Ve a la sección <strong>Capturar</strong> para tomar fotos de las personas que quieres reconocer. 
+            El sistema detectará automáticamente las caras y las guardará organizadas por nombre.
+        </p>
+        
+        <h3 style="color: #667eea; margin-bottom: 15px;">🔧 Paso 2: Generar Encodings</h3>
+        <p style="margin-bottom: 20px; color: #666;">
+            Una vez que tengas las imágenes, ve a la sección <strong>Codificar</strong> para generar 
+            el archivo pickle con los encodings faciales. Este archivo es necesario para el reconocimiento.
+        </p>
+        
+        <h3 style="color: #667eea; margin-bottom: 15px;">👁️ Paso 3: Configurar Información</h3>
+        <p style="margin-bottom: 20px; color: #666;">
+            En la sección <strong>Reconocer</strong>, puedes agregar información personalizada para cada persona: 
+            saludos personalizados y datos adicionales que se mostrarán cuando sean reconocidas.
+        </p>
+        
+        <h3 style="color: #667eea; margin-bottom: 15px;">🎯 Paso 4: Reconocer</h3>
+        <p style="margin-bottom: 20px; color: #666;">
+            Finalmente, activa el modo de reconocimiento para identificar personas en tiempo real. 
+            Las personas conocidas recibirán su saludo personalizado, y las desconocidas verán el mensaje 
+            "No te conozco".
+        </p>
+    </div>
+    
+    <div style="margin-top: 40px; padding: 20px; background: #e7f3ff; border-radius: 10px; border-left: 4px solid #667eea;">
+        <h4 style="color: #667eea; margin-bottom: 10px;">💡 Consejos:</h4>
+        <ul style="color: #666; line-height: 2; margin-left: 20px;">
+            <li>Captura al menos 10-15 imágenes por persona para mejor precisión</li>
+            <li>Asegúrate de tener buena iluminación durante la captura</li>
+            <li>Las personas deben mirar directamente a la cámara</li>
+            <li>Regenera los encodings después de agregar nuevas personas</li>
+        </ul>
+    </div>
+</div>
+{% endblock %}

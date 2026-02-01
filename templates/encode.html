@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <h2>🔧 Generar Encodings</h2>
+    <p style="margin-bottom: 20px; color: #666;">
+        Genera el archivo pickle con los encodings faciales a partir de las imágenes capturadas. 
+        Este proceso es necesario antes de poder reconocer caras.
+    </p>
+    
+    <div id="alert-container"></div>
+    
+    <form id="encode-form">
+        <div class="form-group">
+            <label for="detection-method">Método de Detección:</label>
+            <select id="detection-method" name="detection_method">
+                <option value="hog">HOG (Más rápido, recomendado)</option>
+                <option value="cnn">CNN (Más preciso, requiere más recursos)</option>
+            </select>
+            <small style="color: #666; display: block; margin-top: 5px;">
+                HOG es más rápido y funciona bien en la mayoría de casos. CNN es más preciso pero más lento.
+            </small>
+        </div>
+        
+        <button type="submit" id="encode-btn">Generar Encodings</button>
+    </form>
+    
+    <div class="loading" id="loading">
+        <div class="spinner"></div>
+        <p style="margin-top: 15px; color: #666;">Generando encodings... Esto puede tomar varios minutos.</p>
+    </div>
+    
+    <div id="results" style="margin-top: 20px; display: none;"></div>
+</div>
+
+<script>
+document.getElementById('encode-form').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    const formData = {
+        detection_method: document.getElementById('detection-method').value
+    };
+    
+    const btn = document.getElementById('encode-btn');
+    const loading = document.getElementById('loading');
+    const results = document.getElementById('results');
+    
+    btn.disabled = true;
+    loading.style.display = 'block';
+    results.style.display = 'none';
+    
+    try {
+        const response = await fetch('/api/encode', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(formData)
+        });
+        
+        const data = await response.json();
+        
+        if (data.success) {
+            showAlert(data.message, 'success');
+            results.style.display = 'block';
+            results.innerHTML = `
+                <div class="card">
+                    <h3>Resultados:</h3>
+                    <p><strong>Encodings generados:</strong> ${data.encodings_count}</p>
+                    <p><strong>Personas procesadas:</strong> ${data.persons_count}</p>
+                    <p><strong>Archivo guardado en:</strong> ${data.output_path}</p>
+                    ${data.persons ? `<p><strong>Personas:</strong> ${data.persons.join(', ')}</p>` : ''}
+                </div>
+            `;
+        } else {
+            showAlert(data.message, 'error');
+        }
+    } catch (error) {
+        showAlert('Error al comunicarse con el servidor: ' + error.message, 'error');
+    } finally {
+        btn.disabled = false;
+        loading.style.display = 'none';
+    }
+});
+
+function showAlert(message, type) {
+    const container = document.getElementById('alert-container');
+    const alert = document.createElement('div');
+    alert.className = `alert alert-${type === 'error' ? 'error' : 'success'}`;
+    alert.textContent = message;
+    container.innerHTML = '';
+    container.appendChild(alert);
+    
+    setTimeout(() => {
+        alert.remove();
+    }, 8000);
+}
+</script>
+{% endblock %}
