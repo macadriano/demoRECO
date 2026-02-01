@@ -30,6 +30,9 @@ encodings/
 *.pickle
 facial_recognition.db
 
+# Carpeta de referencia (no subir)
+dsv_facial/
+
 # IDE
 .vscode/
 .idea/
